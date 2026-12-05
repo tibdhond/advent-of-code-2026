@@ -11,19 +11,22 @@ class SortMode(Enum):
     LOW = "low"
 
 def main():
-    with open(working_dir / "input.txt", 'r') as f:
-            id_count: dict = {}
-    
-            for line in f:
-                inpt: str  = line.rstrip()
-                if not inpt in id_count:
-                    id_count[inpt] = 0
-                
-                id_count[inpt] += 1 
+    processed_input: dict = pre_process("input.txt")
 
-    part1(id_count)
-    part2(id_count)
-    
+    print("Part 1: ", part1(processed_input))
+    print("Part 2: ", part2(processed_input))
+
+def pre_process(input_file: str) -> dict:
+    with open(working_dir / input_file, 'r') as f:
+                id_count: dict = {}
+        
+                for line in f:
+                    inpt: str  = line.rstrip()
+                    if not inpt in id_count:
+                        id_count[inpt] = 0
+                    
+                    id_count[inpt] += 1
+    return id_count
 
 def part1(id_count: dict):
     highest: list[tuple[str, int]] = []
@@ -35,7 +38,7 @@ def part1(id_count: dict):
 
     mult = reduce(multiply, highest, 1)
 
-    print("Part 1: ", mult)
+    return mult
 
 def part2(id_count: dict):
     lowest: list[tuple[str, int]] = []
@@ -47,7 +50,7 @@ def part2(id_count: dict):
 
     mult = reduce(multiply, lowest, 1)
 
-    print("Part 2: ", mult)
+    return mult
 
 
 def insert_sorted(sorted: list[str, int], item: tuple[str, int], mode: SortMode):
