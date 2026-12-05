@@ -4,7 +4,7 @@ import unittest
 class Tests(unittest.TestCase):
 
     def setUp(self):
-        self.processed = pre_process("test_input.txt")
+        self.processed = pre_process("input")
 
     def test_part1(self):
         expected = ""

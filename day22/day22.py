@@ -3,7 +3,8 @@ from pathlib import Path
 working_dir = project_dir = Path(__file__).resolve().parent
 
 def main():
-    processed_input: dict = pre_process("input.txt")
+    input: list[str] = read_input("input.txt")
+    processed_input: dict = pre_process(input)
 
     print("Part 1:", part1(processed_input))
     # print("Part 2:", part2(processed_input))
