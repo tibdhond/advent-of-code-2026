@@ -14,10 +14,40 @@ def read_input(input_file: str) -> list[str]:
         return [line.strip() for line in f]
 
 def pre_process(input: list[str]) -> dict:
-    pass
+    return { "codes": input }
 
 def part1(processed_input: dict) -> any:
-    pass
+    instructions: int = 0
+
+    for code in processed_input["codes"]:
+        print(code)
+        pattern: list[str] = [code[0]]
+
+        pattern_index: int = 0
+        for i in range(len(code)):
+
+            if pattern[pattern_index] == code[i]:
+                if len(pattern) > 1:
+                    pattern_index += 1
+                    if pattern_index >= len(pattern):
+                        pattern_index = 0
+                continue
+
+            if pattern[pattern_index] == '?' and len(pattern) > 1:
+                pattern[pattern_index] = code[i]
+                    
+                if len(pattern) > 1:
+                    pattern_index += 1
+                    if pattern_index >= len(pattern):
+                        pattern_index = 0
+                continue
+
+            pattern.append(code[i])
+
+        print(pattern)
+        instructions += len(pattern)
+    return instructions
+
 
 def part2(processed_input: dict) -> any:
     pass
