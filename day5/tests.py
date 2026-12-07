@@ -4,19 +4,18 @@ import unittest
 
 class Tests(unittest.TestCase):
 
-    def setUp(self):
-        self.processed = pre_process("input")
-
     def test_part1(self):
-        expected = ""
+        expected = 4268
 
-        solution = part1(self.processed)
+        input = pre_process(["[9] [*9] [/2] [1->9] [oct] [bksp]"])
+        solution = part1(input)
         self.assertEqual(solution, expected)
 
     def test_part2(self):
-            expected = ""
+            expected = 35332647
             
-            solution = part2(self.processed)
+            input = pre_process(["[9] [*9] [/2] [1->9] [oct] [bksp]"])
+            solution = part2(input)
             self.assertEqual(solution, expected)
 
 if __name__ == '__main__':
