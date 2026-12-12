@@ -1,3 +1,4 @@
+import enum
 from pathlib import Path
 
 working_dir = project_dir = Path(__file__).resolve().parent
@@ -14,13 +15,49 @@ def read_input(input_file: str) -> list[str]:
         return [line.strip() for line in f]
 
 def pre_process(input: list[str]) -> dict:
-    pass
+    result: dict[str, str | int] = {}
+    for line in input:
+        [key, value] = line.split(': ')
+        if "Seed" in key:
+            result["seed"] = value
+        elif "start" in key:
+            result["start"] = int(value)-1
+        else:
+            result["length"] = int(value)
+    return result
 
-def part1(processed_input: dict) -> any:
-    pass
+
+def part1(processed_input: dict[str, str | int]) -> any:
+    seed: str = processed_input["seed"]
+    start: int = processed_input["start"]
+    length: int = processed_input["length"]
+
+    crypt: list[str] = list(seed)
+
+    i: int = 0
+    while len(crypt) < start + length:
+        crypt.extend(crypt[2*i:(i-1 if i > 0 else None):-1])
+        i += 1
+
+    for i, x in enumerate(crypt):
+        if x == 'a':
+            print(i, x)
+
+    return "".join(crypt[start:start+length])
 
 def part2(processed_input: dict) -> any:
-    pass
+    seed: str = processed_input["seed"]
+    start: int = int(f"100000000000000{processed_input['start']}")
+    length: int = processed_input["length"]
+
+    crypt: list[str] = list(seed)
+
+    i: int = 0
+    while len(crypt) < start + length:
+        crypt.extend(crypt[2*i:(i-1 if i > 0 else None):-1])
+        i += 1
+
+    return "".join(crypt[start:start+length])
 
 
 if __name__ == '__main__':
