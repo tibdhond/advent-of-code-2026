@@ -1,24 +1,135 @@
-from day9 import pre_process, part1, part2
+from day9 import pre_process, part1, part2, fill_grid
 import unittest
 
 
 class Tests(unittest.TestCase):
 
-    def setUp(self):
-        self.processed = pre_process("input")
+    def test_pre_process1(self):
+        input = [
+            [".", ".", ".", "#", ".", "."],
+            [".", ".", ".", ".", ".", "."],
+            ["F", ".", ".", ".", "F", "."],
+            ["L", ".", ".", "7", ".", "."],
+            [".", ".", ".", ".", ".", "."],
+            [".", ".", ".", "#", ".", "."],
+        ]
 
-    def test_part1(self):
-        expected = ""
+        expected = [
+            ["F", "-", "7", "#", "F", "7"],
+            ["L", ".", ".", ".", ".", "."],
+            ["F", ".", ".", "J", "F", "."],
+            ["L", ".", ".", "7", ".", "."],
+            ["F", ".", ".", ".", ".", "."],
+            ["L", "-", "J", "#", "L", "J"]
+        ]
 
-        solution = part1(self.processed)
+        processed = pre_process(input)["grid"]
+
+        self.assertEqual(processed, expected)
+
+    def test_pre_process2(self):
+            input = [
+                [".", ".", ".", ".", ".", ".", ".", ".", ".", "."],
+                [".", "|", ".", "F", ".", ".", "|", ".", ".", "."],
+                [".", ".", "|", ".", ".", ".", ".", "-", ".", "."],
+                [".", ".", ".", "L", ".", "F", "-", ".", ".", "J"],
+                ["L", ".", ".", ".", "#", ".", ".", ".", "-", "."],
+                [".", ".", ".", ".", ".", "-", ".", ".", ".", "|"],
+                [".", ".", "7", "#", "L", ".", ".", "|", ".", "."],
+                ["|", ".", ".", ".", ".", ".", ".", ".", ".", "."],
+                [".", ".", "|", "|", ".", ".", "-", ".", "-", "."],
+                [".", ".", ".", ".", ".", ".", ".", ".", ".", "."]
+            ]
+    
+            expected = [
+                ["F", "7", "F", "-", ".", ".", ".", ".", ".", "7"],
+                ["|", "|", "|", "F", ".", ".", "|", "L", ".", "."],
+                [".", ".", "|", "|", "F", "J", "L", "-", ".", "."],
+                [".", ".", ".", "L", "J", "F", "-", ".", ".", "J"],
+                ["L", ".", ".", "7", "#", "L", ".", ".", "-", "7"],
+                ["F", ".", ".", "J", "F", "-", ".", "F", "7", "|"],
+                ["|", "F", "7", "#", "L", ".", ".", "|", "|", "|"],
+                ["|", "|", "|", "F", ".", ".", ".", "J", "L", "J"],
+                ["|", "|", "|", "|", ".", ".", "-", "-", "-", "7"],
+                ["L", "J", "L", "J", "L", "-", "-", "-", "-", "J"],
+            ]
+    
+            processed = pre_process(input)["grid"]
+
+            # for line in processed:
+            #     print("".join(line))
+    
+            self.assertEqual(processed, expected)
+
+    def test_part1_1(self):
+        expected = 50104
+
+        solution = part1({ "grid": [
+            ["F", "-", "7"],
+            ["|", "#", "|"],
+            ["L", "-", "J"]
+        ]})
+
         self.assertEqual(solution, expected)
 
-    def test_part2(self):
-            expected = ""
-            
-            solution = part2(self.processed)
-            self.assertEqual(solution, expected)
+    def test_part1_2(self):
+        expected = 1853455
 
+
+        input = input = [
+            [".", ".", ".", ".", ".", ".", ".", ".", ".", "."],
+            [".", "|", ".", "F", ".", ".", "|", ".", ".", "."],
+            [".", ".", "|", ".", ".", ".", ".", "-", ".", "."],
+            [".", ".", ".", "L", ".", "F", "-", ".", ".", "J"],
+            ["L", ".", ".", ".", "#", ".", ".", ".", "-", "."],
+            [".", ".", ".", ".", ".", "-", ".", ".", ".", "|"],
+            [".", ".", "7", "#", "L", ".", ".", "|", ".", "."],
+            ["|", ".", ".", ".", ".", ".", ".", ".", ".", "."],
+            [".", ".", "|", "|", ".", ".", "-", ".", "-", "."],
+            [".", ".", ".", ".", ".", ".", ".", ".", ".", "."]
+        ]
+
+        processed = pre_process(input)
+
+        solution = part1(processed)
+        self.assertEqual(solution, expected)
+
+    def test_part2_1(self):
+        expected = 662985
+
+        input = [
+            "F-7#F7",
+            "L.....",
+            "F..JF.",
+            "L..7..",
+            "F.....",
+            "L-J#LJ"
+        ]
+
+        procesed = pre_process(input)
+        solution = part2(procesed)
+        self.assertEqual(solution, expected)
+
+    def test_part2_2(self):
+        expected = 2663193
+
+        input = [
+            "..........",
+            ".|.F..|...",
+            "..|....-..",
+            "...L.F-..J",
+            "L...#...-.",
+            ".....-...|",
+            "..7#L..|..",
+            "|.........",
+            "..||..-.-.",
+            ".........."
+        ]
+
+        procesed = pre_process(input)
+        solution = part2(procesed)
+        self.assertEqual(solution, expected)
+          
 if __name__ == '__main__':
     unittest.main()
 
