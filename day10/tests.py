@@ -42,11 +42,11 @@ class Tests(unittest.TestCase):
         solution: int = part1(self.processed)
         self.assertEqual(solution, expected)
 
-    # def test_part2(self):
-    #         expected = ""
+    def test_part2(self):
+            expected = 11424
             
-    #         solution = part2(self.processed)
-    #         self.assertEqual(solution, expected)
+            solution = part2(self.processed)
+            self.assertEqual(solution, expected)
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,6 +1,9 @@
+from operator import add
 from pathlib import Path
+import heapq
 from re import I
 from typing import TypedDict
+from math import inf
 
 working_dir = project_dir = Path(__file__).resolve().parent
 
@@ -18,7 +21,7 @@ def main():
     processed_input: ProcessedInput = pre_process(input)
 
     print("Part 1:", part1(processed_input))
-    # print("Part 2:", part2(processed_input))
+    print("Part 2:", part2(processed_input))
 
 def read_input(input_file: str) -> list[str]:
     with open(working_dir / input_file, 'r') as f:
@@ -109,7 +112,13 @@ def get_moves(grid: list[list[str]], position: tuple[int, int], prev: tuple[int,
 
 
 def part2(processed_input: dict) -> any:
-    pass
+    regions: list[Region] = processed_input['regions']
+
+    result: int = 1
+    for region in regions:
+        result *= solve_region2(region)
+
+    return result
 
 
 # First solve for optimal paths of each robot
@@ -119,20 +128,91 @@ def part2(processed_input: dict) -> any:
 #   -> also gets counted (research if half points are needed for this)
 #   -> moves that do not get executed should not get added to the path
 # Pick the best move
-def solve_region2(region: Region) -> list[int]:
+def solve_region2(region: Region) -> int:
+    grid: list[list[str]] = region.grid
     optimal_paths: list[str] = solve_region(region)
+    # print(optimal_paths)
 
     positions: list[tuple[int, int]] = region.robots
-    paths: list[str] = ["" for _ in range(len(region.robots))]
-    steps: int = 0
-
-    while any(path != optimal_paths[i] for i, path in enumerate(paths)):
-        steps += 1
-
-
-
-def get_direction_score(direction: str, optimal_paths: list[str], paths: list[str]) -> int:
+    paths: list[str] = [path for path in optimal_paths]
+    taken_path: str = ""
+    queue: list[tuple[int, list[tuple[int, int]], list[str]]] = []
     
+    best_g: dict[str, int] = {positions_to_str(positions): 0}
+
+    heapq.heappush(queue, (heuristic(optimal_paths), '', positions, optimal_paths))
+
+    while len(queue) > 0:
+        priority, taken_path, positions, paths = heapq.heappop(queue)
+
+        if all(len(path) == 0 for path in paths):
+            # print(len(taken_path), taken_path)
+            return len(taken_path)
+
+        if len(taken_path) > best_g.get(positions_to_str(positions), inf):
+            continue
+
+        directions: list = ['d', 'r', 'l', 'u']
+
+        for direction in directions:
+            new_positions = [apply_direction_to_pos(grid, direction, pos) for pos in positions]
+            new_paths = [apply_direction_to_path(direction, path, old_pos, new_pos) for path, old_pos, new_pos in zip(paths, positions, new_positions)]
+            
+            # if not new_state in seen_states:
+            new_state: str = positions_to_str(new_positions)
+            new_g: int = len(taken_path)+1
+            if new_g < best_g.get(new_state, inf):
+                best_g[new_state] = new_g
+                heapq.heappush(queue, (new_g + heuristic(paths), taken_path+direction, new_positions, new_paths))
+
+                # seen_states.add(new_state)
+
+    return len(taken_path)
+
+def heuristic(paths: list[str]) -> int:
+    return max(len(path) for path in paths)
+
+def apply_direction_to_pos(grid: list[list[str]], direction: str, pos: tuple[int, int]) -> tuple[int, int]:
+    new_pos: tuple[int, int] = tuple(map(add, pos, direction_to_coord_mutation(direction)))
+
+    if grid[new_pos[0]][new_pos[1]] == '#':
+        return pos
+    return new_pos
+
+def apply_direction_to_path(direction: str, path: str, old_pos: tuple[int, int], new_pos: tuple[int, int]) -> str:
+    if len(path) > 0 and direction == path[0]:
+        return path[1:]
+
+    if old_pos == new_pos:
+        return path
+    
+    return get_opposite_direction(direction) + path
+
+
+def direction_to_coord_mutation(direction: str) -> tuple[int, int]:
+    mutation_map: dict[str, tuple[int, int]] = {
+        'u': (-1, 0),
+        'd': (1, 0),
+        'l': (0, -1),
+        'r': (0, 1)
+    }
+
+    return mutation_map[direction]
+
+
+def get_opposite_direction(direction: str) -> str:
+    opposite_map: dict[str, str] = { 
+        'u': 'd',
+        'd': 'u',
+        'l': 'r',
+        'r': 'l'
+    }
+
+    return opposite_map[direction]
+
+def positions_to_str(positions: list[tuple[int, int]]):
+    return "".join([f"{position}" for position in positions])
+
 
 if __name__ == '__main__':
     main()
