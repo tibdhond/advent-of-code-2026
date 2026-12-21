@@ -1,12 +1,10 @@
 from operator import add
 from pathlib import Path
 import heapq
-from re import I
 from typing import TypedDict
 from math import inf
 
 working_dir = project_dir = Path(__file__).resolve().parent
-
 
 
 class Region():
